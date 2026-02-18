@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>จักรวาลไทย | Thai Cosmos</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --cosmic-dark: #04040f;
+      --cosmic-mid: #0a0a2e;
+      --nebula-purple: #6c00ff;
+      --nebula-pink: #ff006e;
+      --star-gold: #ffd700;
+      --cosmic-teal: #00f5ff;
+      --text-light: #e0e0ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cosmic-dark);
+      color: var(--text-light);
+      font-family: 'Kanit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== STARFIELD ===== */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.4); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(4,4,15,0.85) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(108,0,255,0.3);
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cosmic-teal), var(--nebula-purple), var(--nebula-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      font-weight: 400;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--cosmic-teal) !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 100px 20px 60px;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 30% 40%, rgba(108,0,255,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 70% 60%, rgba(255,0,110,0.2) 0%, transparent 70%);
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cosmic-teal) 0%, var(--nebula-purple) 50%, var(--nebula-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow-text 3s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes glow-text {
+      from { filter: drop-shadow(0 0 10px rgba(0,245,255,0.4)); }
+      to   { filter: drop-shadow(0 0 30px rgba(108,0,255,0.8)); }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 200;
+      letter-spacing: 4px;
+      color: rgba(224,224,255,0.7);
+      margin: 1.5rem 0 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .planet-orbit {
+      width: 300px;
+      height: 300px;
+      margin: 40px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .planet {
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at 35% 35%, #9d4edd, #3a0ca3, #10002b);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 40px rgba(157,78,221,0.6), inset -15px -15px 30px rgba(0,0,0,0.5);
+      animation: planet-pulse 4s ease-in-out infinite;
+    }
+
+    .planet::after {
+      content: '';
+      position: absolute;
+      width: 190px; height: 40px;
+      border-radius: 50%;
+      border: 3px solid rgba(0,245,255,0.4);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotateX(70deg);
+      box-shadow: 0 0 15px rgba(0,245,255,0.3);
+    }
+
+    @keyframes planet-pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(157,78,221,0.6), inset -15px -15px 30px rgba(0,0,0,0.5); }
+      50%       { box-shadow: 0 0 80px rgba(255,0,110,0.5), inset -15px -15px 30px rgba(0,0,0,0.5); }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: rotate-ring 8s linear infinite;
+    }
+
+    .moon {
+      width: 20px; height: 20px;
+      background: radial-gradient(circle at 40% 40%, #e0e0ff, #8080a0);
+      border-radius: 50%;
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px rgba(224,224,255,0.5);
+    }
+
+    @keyframes rotate-ring { to { transform: rotate(360deg); } }
+
+    /* ===== SECTION COMMON ===== */
+    section { position: relative; z-index: 1; }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cosmic-teal), var(--nebula-purple));
+      margin: 0 auto 3rem;
+    }
+
+    /* ===== CARDS ===== */
+    .cosmos-card {
+      background: rgba(10,10,46,0.7);
+      border: 1px solid rgba(108,0,255,0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      height: 100%;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cosmos-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(108,0,255,0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .cosmos-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(108,0,255,0.3);
+      border-color: var(--cosmic-teal);
+    }
+
+    .cosmos-card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .cosmos-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cosmic-teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .cosmos-card p {
+      font-weight: 200;
+      line-height: 1.8;
+      color: rgba(224,224,255,0.8);
+    }
+
+    /* ===== FACT STRIP ===== */
+    .fact-strip {
+      background: linear-gradient(90deg, rgba(108,0,255,0.15), rgba(255,0,110,0.15));
+      border-top: 1px solid rgba(108,0,255,0.3);
+      border-bottom: 1px solid rgba(255,0,110,0.3);
+      padding: 3rem 0;
+    }
+
+    .fact-number {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--star-gold), var(--nebula-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .fact-label {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: rgba(224,224,255,0.6);
+      text-transform: uppercase;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline { position: relative; padding: 0; list-style: none; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--cosmic-teal), var(--nebula-purple), var(--nebula-pink));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+
+    .timeline-item:nth-child(odd) .timeline-content { margin-left: calc(50% + 30px); }
+    .timeline-item:nth-child(even) .timeline-content { margin-right: calc(50% + 30px); text-align: right; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 18px; height: 18px;
+      background: var(--star-gold);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 15px var(--star-gold);
+      border: 2px solid var(--cosmic-dark);
+    }
+
+    .timeline-content {
+      background: rgba(10,10,46,0.8);
+      border: 1px solid rgba(108,0,255,0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .timeline-year {
+      font-family: 'Space Mono', monospace;
+      color: var(--star-gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content h4 { color: var(--cosmic-teal); font-weight: 700; margin-bottom: 0.5rem; }
+    .timeline-content p { font-weight: 200; font-size: 0.95rem; color: rgba(224,224,255,0.75); margin: 0; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      padding: 100px 20px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(108,0,255,0.2) 0%, transparent 70%);
+    }
+
+    .btn-cosmic {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+      color: #fff;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 30px rgba(108,0,255,0.4);
+    }
+
+    .btn-cosmic:hover {
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 10px 50px rgba(255,0,110,0.5);
+      color: #fff;
+    }
+
+    .btn-outline-cosmic {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: transparent;
+      color: var(--cosmic-teal);
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border: 2px solid var(--cosmic-teal);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s;
+      margin-left: 1rem;
+    }
+
+    .btn-outline-cosmic:hover {
+      background: var(--cosmic-teal);
+      color: var(--cosmic-dark);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: rgba(4,4,15,0.95);
+      border-top: 1px solid rgba(108,0,255,0.3);
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    footer p { color: rgba(224,224,255,0.4); font-size: 0.9rem; }
+    footer a { color: var(--cosmic-teal); text-decoration: none; }
+
+    /* ===== RESPONSIVE TIMELINE ===== */
+    @media (max-width: 768px) {
+      .timeline::before { left: 20px; }
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 50px;
+        margin-right: 0;
+        text-align: left;
+      }
+      .timeline-dot { left: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== STARFIELD ===== -->
+<canvas id="starfield"></canvas>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">🌌 จักรวาลไทย</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="color:var(--cosmic-teal)">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link" href="#discover">ค้นพบ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#facts">ข้อมูล</a></li>
+        <li class="nav-item"><a class="nav-link" href="#history">ประวัติ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#explore">สำรวจ</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div>
+    <p class="hero-sub">✦ ยินดีต้อนรับสู่ ✦</p>
+    <h1 class="hero-title">จักรวาล<br/>ไทย</h1>
+    <p class="hero-sub" style="margin-top:1rem">สำรวจจักรวาลอันไม่สิ้นสุดไปด้วยกัน</p>
+    <a href="#discover" class="btn-cosmic">เริ่มสำรวจ ›</a>
+    <a href="#history" class="btn-outline-cosmic">ดูประวัติ</a>
+
+    <div class="planet-orbit">
+      <div class="orbit-ring"><div class="moon"></div></div>
+      <div class="planet"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DISCOVER ===== -->
+<section id="discover" class="py-5">
+  <div class="container py-5">
+    <h2 class="section-title">🔭 ค้นพบดาวต่าง ๆ</h2>
+    <div class="section-line"></div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:0s">☀️</span>
+          <h3>ดวงอาทิตย์</h3>
+          <p>ดาวฤกษ์ที่ใกล้โลกที่สุด มีอุณหภูมิพื้นผิวสูงถึง 5,500°C และมีมวลมากกว่าโลก 333,000 เท่า เป็นแหล่งพลังงานหลักของสิ่งมีชีวิตบนโลก</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:0.5s">🪐</span>
+          <h3>ดาวเสาร์</h3>
+          <p>ดาวเคราะห์ที่มีวงแหวนอันงดงาม ประกอบด้วยน้ำแข็งและหินขนาดเล็ก มีความหนาแน่นน้อยมากจนสามารถลอยน้ำได้หากมีมหาสมุทรที่ใหญ่พอ</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:1s">🌙</span>
+          <h3>ดวงจันทร์</h3>
+          <p>บริวารตามธรรมชาติของโลก เป็นบุคคลแรกที่มนุษย์ได้ก้าวไปเยือนในปี 1969 ดวงจันทร์มีอิทธิพลต่อกระแสน้ำขึ้นน้ำลงของโลก</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:0.3s">🌌</span>
+          <h3>ทางช้างเผือก</h3>
+          <p>กาแล็กซีที่โลกของเราอาศัยอยู่ มีดาวฤกษ์ราว 200-400 พันล้านดวง ต้องใช้เวลาแสงกว่า 100,000 ปีเดินทางข้ามกาแล็กซีแห่งนี้</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:0.8s">⚫</span>
+          <h3>หลุมดำ</h3>
+          <p>บริเวณในอวกาศที่มีแรงโน้มถ่วงรุนแรงมากจนแม้แต่แสงก็หนีไม่รอด เกิดจากการสิ้นสุดชีวิตของดาวฤกษ์มวลมหาศาล</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cosmos-card">
+          <span class="card-icon" style="animation-delay:1.3s">💫</span>
+          <h3>เนบิวลา</h3>
+          <p>เมฆแก๊สและฝุ่นในอวกาศอันงดงาม เป็นแหล่งกำเนิดดาวฤกษ์ดวงใหม่ บางแห่งมีขนาดใหญ่โตมโหฬารกว่าระบบสุริยะหลายร้อยเท่า</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACTS ===== -->
+<section id="facts" class="fact-strip">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="fact-number">8</div>
+        <div class="fact-label">ดาวเคราะห์</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fact-number">2T+</div>
+        <div class="fact-label">กาแล็กซี</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fact-number">13.8B</div>
+        <div class="fact-label">ปีอายุจักรวาล</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fact-number">∞</div>
+        <div class="fact-label">ความเป็นไปได้</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTORY TIMELINE ===== -->
+<section id="history" class="py-5">
+  <div class="container py-5">
+    <h2 class="section-title">📅 ประวัติการสำรวจอวกาศ</h2>
+    <div class="section-line"></div>
+
+    <ul class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1957</div>
+          <h4>🛰 สปุตนิก 1</h4>
+          <p>สหภาพโซเวียตส่งดาวเทียมดวงแรกขึ้นสู่วงโคจร เปิดยุคแห่งการสำรวจอวกาศอย่างเป็นทางการ</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1961</div>
+          <h4>👨‍🚀 ยูริ กาการิน</h4>
+          <p>มนุษย์คนแรกที่เดินทางสู่อวกาศ โคจรรอบโลกใช้เวลา 108 นาที สร้างประวัติศาสตร์โลกตลอดกาล</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1969</div>
+          <h4>🌙 อพอลโล 11</h4>
+          <p>นีล อาร์มสตรอง เป็นมนุษย์คนแรกที่เหยียบบนดวงจันทร์ ประโยคอมตะ "one small step for man..."</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1990</div>
+          <h4>🔭 ฮับเบิล</h4>
+          <p>กล้องโทรทรรศน์อวกาศฮับเบิลถูกส่งขึ้นสู่วงโคจร เปิดเผยภาพจักรวาลอันน่าทึ่งให้มนุษยชาติ</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2021</div>
+          <h4>🚁 อินเจนิวิตี้</h4>
+          <p>เฮลิคอปเตอร์ตัวแรกที่บินบนดาวอังคาร พิสูจน์ว่ามนุษย์สามารถบินได้บนดาวเคราะห์อื่น</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="explore" class="cta-section">
+  <div class="container">
+    <h2 class="section-title mb-4">🚀 พร้อมออกสำรวจแล้วหรือยัง?</h2>
+    <p style="font-weight:200; font-size:1.2rem; color:rgba(224,224,255,0.7); margin-bottom:2.5rem; letter-spacing:1px">
+      จักรวาลกว้างใหญ่ไพศาลรอให้คุณค้นพบ<br/>ทุกดวงดาวมีเรื่องราวที่น่าทึ่งซ่อนอยู่
+    </p>
+    <a href="https://www.nasa.gov" target="_blank" class="btn-cosmic">🌐 เยี่ยมชม NASA</a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p class="mb-2" style="font-size:1.2rem; color:var(--cosmic-teal); font-weight:700">🌌 จักรวาลไทย</p>
+    <p>สร้างด้วย ❤️ โดยใช้ <strong>HTML + CSS + Bootstrap 5</strong></p>
+    <p class="mt-2">
+      <a href="https://github.com" target="_blank">GitHub</a> &nbsp;·&nbsp;
+      <span>&copy; 2025 จักรวาลไทย</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Starfield
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createStars() {
+    stars = [];
+    for (let i = 0; i < 200; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5,
+        alpha: Math.random(),
+        speed: Math.random() * 0.5 + 0.2
+      });
+    }
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.alpha += Math.sin(Date.now() * 0.001 * s.speed) * 0.01;
+      s.alpha = Math.max(0.1, Math.min(1, s.alpha));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+
+  resize();
+  createStars();
+  drawStars();
+  window.addEventListener('resize', () => { resize(); createStars(); });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
